@@ -32,7 +32,7 @@ public static class ConfigurationValues
     public const string HelseIdSecurityLevelClaim = "helseid://claims/identity/security_level";
 
     // HelseID scopes defined at https://helseid.atlassian.net/wiki/spaces/HELSEID/pages/5603417/Scopes
-    private const string GeneralHelseIdScopes = "helseid://scopes/identity/pid helseid://scopes/identity/pid_pseudonym helseid://scopes/identity/assurance_level helseid://scopes/hpr/hpr_number helseid://scopes/identity/network helseid://scopes/identity/security_level";
+    private const string GeneralHelseIdScopes = "helseid://scopes/identity/pid helseid://scopes/hpr/hpr_number helseid://scopes/identity/network helseid://scopes/identity/security_level";
 
     // Port numbers for the different sample APIs
     public const int SampleApiPort = 5081;
@@ -93,19 +93,30 @@ public static class ConfigurationValues
     // In this (test) case, the clients also share a private key.
     // In a production environment, all clients must have separate keys.
     // ----------------------------------------------------------------------------------------------------------------------
-    private const string GeneralPrivateRsaKey = """{ "p": "1JDtA9RzEs-dgZ7YDOZPX4VJLofseq9cs7rTvxF9I6QXo3_0-FIkymdiitIcLrfXtRcmJ8bIDzhHYYUkt_5cYSdCjg90EsbLRyjz7xl4wXgCJsEga-shhjxMqiZ7JS5lMd2FkuHw9fk6iDlokmn6zIMDFgSwCy-avN4Wl8k0tS8", "kty": "RSA", "q": "nQd92kOJqtjgWy6DEeOCAsW18qLYEiXXDYFpWnxNBK9Bx5ao01UmfSGyjeCyrmYrxGdUsyXQRirUlUq5foXhbC6noiVLv2763p2vwdbQdy6UPj5rzjPhmaKBV3MXi-VKB7Hdf6vR6AXk5dBIBTPlmjJor-blngu3QKoIpzisLDM", "d": "NnL8DUu6Ci0BCJXN88RyQ-Og_j4tF3LkzIFg45ehkJRcxSIFU53hrewKqdVkkjFCl898CT_5AqItzjJeW6BGW5nVOVOACu_FNcCFM9_ZevXM5VtrwS5zFmQep19JZ5uFOPcBGjLOU5vd0FoBckZ2YtwvP5p8dHjL3tA0R2nvkSsOBQYCcrPvFwYLlMSxEfbvKZWUAIX3wtKOmfOw3daa5fYkpUxBXz2XcMYhXZE87vUA0qG_1d6K0r51DEayuej9D11lcIxCWXWi1LAT7FFjikt8nKxeRIZEieViPEjxw8gSWKLGMMy2FZQgLLvDuHmTzuEDPgZVBbCElkl7l8dMYQ", "e": "AQAB", "use": "sig", "qi": "09EacJNthPVKNoea8Nj5PC37iilrc2mlVQtrXobCAkHcByVR7xPZT1cZZ3NSiMpSQu2y4tr_LA62xmnSU3zVgcEi9CfI8h2nGN82wv8SVxtUK9-RcqAohJj0y4UtnhA9atcTfZvlI5RLMP7mdLnkgzZe9Oq7Jr_OMD4IKZhG8-E", "dp": "iBXkd5A6v69FUifEf7Wu2SN2r6B7iCveuH4CdA-ZQwkZzSXtSlEklqRLlT5gppQyOBCC7_I2QHAyWr-nu1fQAq7k0Bgaoq68k2knikqPYaUYE4GO5ShahRrzpfcO3cXvKVZ93oRiBMezbmT6isnos6eogR8tKWwnr4SriC9bXCc", "alg": "PS512", "dq": "m2g6qbSFnswc3qDdnuqmVNAPDh8T8IH6n6cf-Sljn-tDEqCMXPq8qMKcz8U9kVQUpMAPF22o_oiM82OMySb-ve4-gT6gBMl1BrTQqOpMTmeO1zs3vk-iSkaF82I4P3-hEJR7Pktx5ktPChJj9KIz7bNN4CiHvy6hIiIlhjmUS_k", "n": "gmMZ0dOeUyEbEQ0Bz4gGqcYgMfreJ1yIMD_h0HyRjNB0-e1jzb4yjBBkx1pOpPvt02trdyt_nOCmR7DLrHmLrDCmAbpYIytUPNEuz6GJkT31oL3vDmNqrkawQwe3B04FIWohiTQWgnPaZiTViRdajxpJJW6juPVzr75TlWwyimT2bDq-5TxwiLxyRJDUUWnTvjUPkFVHGMwNFQxV9SCrjHSueCF8vQ959Peh-Yxvtvz2T29HgHKf7oh37DCEy-PrWLTgykeEvNhyWclDM4jm5NaqOCE-sbmmRR4wnCWksvGod7aS7IaKzg2_nNihrxAIzIOqEuLXXaUmYPeHKDgsXQ" }""";
-    private static readonly SecurityKey CommonRsaKey = new(GeneralPrivateRsaKey, SecurityAlgorithms.RsaSsaPssSha512);
-    //public static readonly SecurityKey ClientCredentialsSampleRsaPrivateKeyJwk = CommonRsaKey;
+    private const string GeneralPrivateRsaKey = """
+                                                {
+                                                    "p": "6jFqT6W3-vxJuXXn44PpiY609dL-nd01ruQ5QB2ywv2yLgURq6Nfhv36iQ3WetvAPrBz3v0szYErABEsxAQozZ8ccNIdTqjX-838D_i7NJbF0hK0HqUrit7GnFd9hrvESEiGF-L-exMpzRQMYapWDpnI_R4y0L1HeyTSDRgu9j0",
+                                                    "kty": "RSA",
+                                                    "q": "16_JIzQcvdzdhgV8m0lZAhFyQD5ymwaK3PnA5oZM5vuTGzbkbyZPUN1T9QFxTR0Ql5d7J7z8SY-kFH08Y_ULB5XuL91DTPNXpu0wUu6ANYAhtt-ItuGPjANznMGPSIsGB2ndmpqri0u1ju1B7n9gDg6ySfH5MhWzlT3D-jPZezk",
+                                                    "d": "GZzri-BHWqM-wRzzc-Ml1aOEwbDYerfyMWwKXiH_0C3aEGtJY4wrP0LDgGC2XTY6iy6qYqZ3wIAMgQGVaBet1Zx5ihDfqHB2xbqlLpZ5JD7NY0ahIVa6pHr0jffqyldgZZNVIKJeYyMMfG3rLGSh7DRCW8uk90FLxfSGMs-Jz5zpfsfiW9nivyfNSqjVO0e-wfn51IZXkE2vA0K7wtEfJtm4BdHggSbLbFZjCiezW7zdQhw81qyavEOacE2Iz06zr7d5fM6WcKijf9oc3HN78GDwzD9lSVfPj0S-xmpwFxo4gpUFv4EC27ejh8hsQki9fDd0tHid0iEjpv6fwQEeqQ",
+                                                    "e": "AQAB",
+                                                    "use": "sig",
+                                                    "kid": "DJ_ilcE2B2rEIsUgc0QRQs3AdK7c9Va1K42tY_FOUpc",
+                                                    "qi": "bA_sJUECXHX0y-3WcOgqYnoavHErOu6a73p3VnJmn7la77NUIlOpUuxfx7BqwTApIZ-vl-2UtIIxjK8gU2To2PDpMNgDdXbeK_AWZAQ7KZDVU_xEI2TbnlIYApRI9q38qg42HcC_0YYaze4ibEAzI1nwGWC8vqtGqjAw_nnRtko",
+                                                    "dp": "jQiDOEHZQQmrsEdkBWyMOG27ZorREOqFiLQiEg2QeMLlCbe9w3pYbegHd3_g2Q37gQUsUm5vC7cs2RZ-ufCzTdjy_LJcOeGOaDLNCCVHP81IhlEDLa1UQoYUX1SE4J20_77FGh92F1IcC0d2iV5WAubz1hLYkUJbiLpM0NvudBU",
+                                                    "alg": "PS256",
+                                                    "dq": "dKloKdpuEWP9jhg5peSueCfnnEgqxR9szMlqRUYvImDA2N9__37BOAP-_W6iUgt-hgAxZPUboM5I-awjlg1cweWex9TuKhkVN_zjPngycL21fqy5zfGDK0BSsF8hmSNZR3lDm_Q9BUMWGRDLsKzEz9WzKbvwBd8nG3olHpgc8kE",
+                                                    "n": "xVBQEZGGMz_nk3q9WVLTy8Vc1SEosZ2cknb2WmwiR7bS2P0gwfWoP-pqubgWYtrd3ZDnBpAq8Lb9TQfULSP69ApLxdg5orQXgfUPE1imfY6eD3ubhZyXMDuc_r4otQnTHcpaI7gUsDtUfXc0d5waqBWQExQSWmOez3plb2KT1Ni82kTHPlC_xUlbC4te8gBlmJO3kalvy_6TUC0VD5bK3vV2mVs3RzxYb6eEDokLJJVvcsrFfDEfN3ULLghp8BW_idxQkto5ePc9k6DdH64Tm8eLgn1G72LZaH3yRCQA1OqiLEsERi6uZWMnmPnBhKRMTrckqnSllYJV_9j303kilQ"
+                                                }
+                                                """;
+    private static readonly SecurityKey CommonRsaKey = new(GeneralPrivateRsaKey, SecurityAlgorithms.RsaSsaPssSha256);
     public static readonly SecurityKey ApiAccessSampleRsaPrivateKeyJwk = CommonRsaKey;
     public static readonly SecurityKey ApiAccessSampleForMultiTenantPrivateKeyJwk = CommonRsaKey;
     public static readonly SecurityKey TokenExchangeSubjectRsaPrivateKeyJwk = CommonRsaKey;
     public static readonly SecurityKey TokenExchangeActorRsaPrivateKeyJwk = CommonRsaKey;
     public static readonly SecurityKey ApiAccessWithRequestObjectSampleRsaPrivateKeyJwk = CommonRsaKey;
     public static readonly SecurityKey ApiAccessResourceIndicatorRsaPrivateKeyJwk = CommonRsaKey;
-    // We can also use an elliptic curve algorithm if we wish (this has nothing to do with the setup of the actual client)
-    private const string EllipticCurvePrivateKey = """{ "kty": "EC", "d": "BG3mkAdvG0rWnahVtIaCfj2yOH-m0FZbbEOlwXOEIeiBRwYFQEPAII_dVSYNZX-l", "use": "sig", "crv": "P-384", "x": "khAS2R2atO0i7Y7O257HsDeXkp7Rt_D-4HWv5Q3kJBuWw43I9NcTCmGEQZjoP5EL", "y": "3NxlAKU0SNfnKgvse4NhUz-Bqy7yONtDBxWBxvw1ZtQ82P6jdBFIPrO5u8UMPb7Y", "alg": "ES384"}""";
-    private static readonly SecurityKey CommonEllipticCurveKey = new(EllipticCurvePrivateKey, SecurityAlgorithms.EcdsaSha384);
-    public static readonly SecurityKey UserAuthenticationPrivateKeyJwk = CommonEllipticCurveKey;
+    public static readonly SecurityKey UserAuthenticationPrivateKeyJwk = CommonRsaKey;
 
     // -----------------------------------------------------------------------------------------------------------------
     // Client IDs:
