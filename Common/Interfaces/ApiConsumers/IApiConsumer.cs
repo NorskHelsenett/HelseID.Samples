@@ -1,4 +1,5 @@
 using HelseId.Samples.Common.Models;
+using HelseId.Samples.Models;
 
 namespace HelseId.Samples.Common.Interfaces.ApiConsumers;
 

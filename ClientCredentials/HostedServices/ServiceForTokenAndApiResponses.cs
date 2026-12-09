@@ -2,7 +2,7 @@ using HelseId.Library.ClientCredentials.Interfaces;
 using HelseId.Library.ExtensionMethods;
 using HelseId.Library.Models.DetailsFromClient;
 using HelseId.Samples.ClientCredentials.Interfaces;
-using HelseId.Samples.Common.Models;
+using HelseId.Samples.Models;
 using Microsoft.Extensions.Logging;
 
 namespace HelseId.Samples.ClientCredentials.HostedServices;

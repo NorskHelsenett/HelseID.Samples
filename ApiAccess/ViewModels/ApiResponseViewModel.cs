@@ -1,7 +1,7 @@
 using HelseId.Samples.ApiAccess.Configuration;
 using HelseId.Samples.ApiAccess.Models;
-using HelseId.Samples.Common.Models;
 using HelseID.Samples.Configuration;
+using HelseId.Samples.Models;
 
 namespace HelseId.Samples.ApiAccess.ViewModels;
 

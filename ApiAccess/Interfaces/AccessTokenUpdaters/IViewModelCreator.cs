@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using HelseId.Samples.ApiAccess.ViewModels;
-using HelseId.Samples.Common.Models;
+using HelseId.Samples.Models;
 
 namespace HelseId.Samples.ApiAccess.Interfaces.AccessTokenUpdaters;
 
