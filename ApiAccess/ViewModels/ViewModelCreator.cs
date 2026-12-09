@@ -3,7 +3,7 @@ using HelseId.Samples.ApiAccess.Configuration;
 using HelseId.Samples.ApiAccess.Exceptions;
 using HelseId.Samples.ApiAccess.Interfaces.AccessTokenUpdaters;
 using HelseId.Samples.ApiAccess.Models;
-using HelseId.Samples.Common.Models;
+using HelseId.Samples.Models;
 
 namespace HelseId.Samples.ApiAccess.ViewModels;
 

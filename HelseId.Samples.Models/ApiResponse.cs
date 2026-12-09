@@ -1,4 +1,4 @@
-namespace HelseId.Samples.Common.Models;
+namespace HelseId.Samples.Models;
 
 // A class that contains the response data that is sent
 // from the Sample API with a 200 response

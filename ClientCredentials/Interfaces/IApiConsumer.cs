@@ -1,5 +1,5 @@
 using HelseId.Library.Models;
-using HelseId.Samples.Common.Models;
+using HelseId.Samples.Models;
 
 namespace HelseId.Samples.ClientCredentials.Interfaces;
 

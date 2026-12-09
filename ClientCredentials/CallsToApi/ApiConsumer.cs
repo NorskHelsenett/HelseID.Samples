@@ -3,7 +3,7 @@ using HelseId.Library;
 using HelseId.Library.Interfaces.JwtTokens;
 using HelseId.Library.Models;
 using HelseId.Samples.ClientCredentials.Interfaces;
-using HelseId.Samples.Common.Models;
+using HelseId.Samples.Models;
 
 namespace HelseId.Samples.ClientCredentials.CallsToApi;
 

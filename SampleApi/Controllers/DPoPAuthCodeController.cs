@@ -1,6 +1,7 @@
 using HelseId.SampleApi.Interfaces;
 using HelseId.Samples.Common.Models;
 using HelseID.Samples.Configuration;
+using HelseId.Samples.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

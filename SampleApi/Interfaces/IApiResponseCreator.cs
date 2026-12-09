@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using HelseId.Samples.Common.Models;
+using HelseId.Samples.Models;
 
 namespace HelseId.SampleApi.Interfaces;
 
